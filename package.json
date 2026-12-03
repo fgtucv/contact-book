@@ -1,12 +1,13 @@
 {
   "name": "contact-book",
-  "homepage": "",
+  "homepage": "https://fgtucv.github.io/contact-book/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "deploy": "gh-pages -d dist",
     "lint": "oxlint",
     "preview": "vite preview"
   },
