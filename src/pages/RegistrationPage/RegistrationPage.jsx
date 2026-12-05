@@ -1,5 +1,11 @@
+import { Container } from "../../components/Container/Container.jsx";
+
 import { RegistrationForm } from "./componets/RegistrationForm/RegistrationForm.jsx";
 
 export const RegistrationPage = () => {
-    return <RegistrationForm/>;
+    return (
+        <Container className="py-10">
+            <RegistrationForm />
+        </Container>
+    );
 };

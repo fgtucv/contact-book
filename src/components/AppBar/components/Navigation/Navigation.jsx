@@ -6,16 +6,18 @@ import { selectIsLoggedIn } from "../../../../redux/auth/selectors.js";
 import { AuthNav } from "../AuthNav/AuthNav.jsx";
 import { UserMenu } from "../UserMenu/UserMenu.jsx";
 
+const textStyle = "text-[#2B312F] text-2xl font-bold";
+
 export const Navigation = () => {
     const isLoggedIn = useSelector(selectIsLoggedIn);
 
     return (
         <>
             <nav>
-                <Link to="/">Home</Link>
-                { isLoggedIn && <Link to="/contacts">Contacts</Link> }
+                <Link className={textStyle} to="/">Home</Link>
+                { isLoggedIn && <Link className={textStyle} to="/contacts">Contacts</Link> }
             </nav>
-            {isLoggedIn ? <UserMenu /> : <AuthNav />}
+            {isLoggedIn ? <UserMenu textStyle={textStyle} /> : <AuthNav textStyle={textStyle} />}
         </>
     )
 };

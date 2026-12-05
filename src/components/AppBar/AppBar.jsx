@@ -3,7 +3,7 @@ import { Navigation } from "./components/Navigation/Navigation.jsx";
 
 export const AppBar = () => {
     return (
-        <Container>
+        <Container className="justify-between border-b-2 border-[#2B312F] py-4">
             <Navigation/>
         </Container>
     )
