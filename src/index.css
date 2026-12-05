@@ -1,1 +1,39 @@
 @import "tailwindcss";
+
+@theme {
+    --color-ink: #2b3433;
+    --color-accent: #4045a5;
+    --color-accent-hover: #323686;
+}
+
+@layer base {
+    body {
+        @apply bg-white font-sans text-neutral-950 antialiased;
+    }
+
+    button:not(:disabled) {
+        @apply cursor-pointer;
+    }
+}
+
+@layer components {
+    .field-input {
+        @apply w-full min-w-0 rounded border border-neutral-400 bg-white px-3 py-2 focus:border-accent focus:outline-2 focus:-outline-offset-2 focus:outline-accent;
+    }
+
+    .button {
+        @apply inline-flex shrink-0 items-center justify-center rounded px-4 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50;
+    }
+
+    .button-primary {
+        @apply bg-accent text-white enabled:hover:bg-accent-hover;
+    }
+
+    .button-neutral {
+        @apply border border-neutral-500 bg-neutral-100 text-neutral-950 enabled:hover:bg-neutral-200;
+    }
+
+    .auth-form {
+        @apply flex w-full max-w-[33rem] flex-col items-start gap-5 py-7;
+    }
+}

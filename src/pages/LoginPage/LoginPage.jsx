@@ -4,7 +4,8 @@ import { LoginForm } from "./components/LoginForm/LoginForm.jsx";
 
 export const LoginPage = () => {
     return (
-        <Container className="py-10">
+        <Container>
+            <h1 className="sr-only">Log in</h1>
             <LoginForm />
         </Container>
     );

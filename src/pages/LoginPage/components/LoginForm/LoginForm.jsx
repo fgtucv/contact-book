@@ -25,8 +25,8 @@ export const LoginForm = () => {
     };
 
     return (
-        <form className="flex flex-col gap-4" action="">
-            {status === "failed" && <span className="text-red-600">{error}</span>}
+        <form className="auth-form" action="">
+            {status === "failed" && <span className="text-red-700" role="alert">{error}</span>}
             <FormField
                 placeholder="Email"
                 type="email"
@@ -43,8 +43,8 @@ export const LoginForm = () => {
                 setValue={setPassword}
             />
 
-            <button onClick={sumbmitHandler} type="submit">
-                { status === "loading" ? "Logined..." : "Log in" }
+            <button className="button button-neutral" onClick={sumbmitHandler} type="submit">
+                { status === "loading" ? "Logging in…" : "Log in" }
             </button>
         </form>
     )

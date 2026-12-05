@@ -1,14 +1,15 @@
-export const FormField = ({ placeholder, type, id, value, setValue }) => {
+export const FormField = ({ placeholder, label = placeholder, type, id, name, value, setValue }) => {
     return (
-        <div className="flex flex-col gap-1">
-            <label className=" text-[18px] font-medium " htmlFor={id}>{placeholder}</label>
+        <div className="flex w-full min-w-0 flex-col gap-1">
+            <label htmlFor={id}>{label}</label>
             <input
-                className="border rounded-[4px] px-2 py-1"
+                className="field-input"
                 placeholder={placeholder}
                 type={type}
                 id={id}
+                name={name}
                 value={value}
-                onChange={(event) => setValue(event.target.value)}
+                onChange={setValue && ((event) => setValue(event.target.value))}
             />
         </div>
     )

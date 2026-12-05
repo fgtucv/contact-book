@@ -4,7 +4,8 @@ import { RegistrationForm } from "./componets/RegistrationForm/RegistrationForm.
 
 export const RegistrationPage = () => {
     return (
-        <Container className="py-10">
+        <Container>
+            <h1 className="sr-only">Register</h1>
             <RegistrationForm />
         </Container>
     );

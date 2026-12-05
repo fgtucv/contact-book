@@ -28,8 +28,8 @@ export const RegistrationForm = () => {
     };
 
     return (
-        <form className="flex flex-col gap-4" action="">
-            { status === "failed" && <span className="text-red-600">{ error }</span> }
+        <form className="auth-form" action="">
+            { status === "failed" && <span className="text-red-700" role="alert">{ error }</span> }
             <FormField
                 placeholder="Name"
                 type="text"
@@ -55,10 +55,11 @@ export const RegistrationForm = () => {
             />
 
             <button
+                className="button button-neutral"
                 type="button"
                 onClick={sumbmitHandler}
             >
-                { status === "loading" ? "Registration..." : "Register" }
+                { status === "loading" ? "Registering…" : "Register" }
             </button>
         </form>
     )
