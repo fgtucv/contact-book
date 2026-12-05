@@ -2,7 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 
 import { authReducer } from "./auth/slice.js";
 import { contactsReducer } from "./contacts/slice.js";
-import { filtersReducer } from "./filters/selectors.js";
+import { filtersReducer } from "./filters/slice.js";
 
 export const store = configureStore({
     reducer: {
