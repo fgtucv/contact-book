@@ -2,11 +2,13 @@ import { createSlice } from "@reduxjs/toolkit";
 
 import {
     registerOpreration,
-    loginOpreration
+    loginOpreration,
+    logoutOperation,
+    getCurrentUserOperation
 } from "./operations.js";
 
 const initialState = {
-    user: {
+    user: { // Pavlik pavluk.ravlik32@gmail.com PavlikSigma67
         name: null,
         email: null,
     },
@@ -42,6 +44,30 @@ const authSlice = createSlice({
                 state.isLoggedIn = true
             })
             .addCase(loginOpreration.rejected, (state, action) => {
+                state.error = action.error.message
+                state.status = 'failed'
+            })
+
+            .addCase(logoutOperation.fulfilled, (state) => {
+                state.token = null
+                state.isLoggedIn = false
+                state.isRefreshing = false
+                state.user = { name: null, email: null }
+                state.status = 'idle'
+                state.error = null
+            })
+            .addCase(logoutOperation.rejected, (state, acion) => {
+                state.status = 'failed'
+                state.error = acion.error.message
+            })
+
+            .addCase(getCurrentUserOperation.fulfilled, (state, { payload }) => {
+                state.user = payload
+                state.isRefreshing = true
+                state.error = null
+                state.status = 'idle'
+            })
+            .addCase(getCurrentUserOperation.rejected, (state, action) => {
                 state.error = action.error.message
                 state.status = 'failed'
             })

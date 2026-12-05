@@ -1,7 +1,9 @@
+import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
-import { selectIsLoggedIn } from "./redux/auth/selectors.js";
+import { getCurrentUserOperation } from "./redux/auth/operations.js";
+import { selectToken } from "./redux/auth/selectors.js";
 
 import { Layout } from "./components/Layout/Layout.jsx";
 import { PrivateRoute } from "./components/PrivateRoute/PrivateRoute.jsx";
@@ -13,7 +15,15 @@ import { LoginPage } from "./pages/LoginPage/LoginPage.jsx";
 import { RegistrationPage } from "./pages/RegistrationPage/RegistrationPage.jsx";
 
 function App() {
-  const isLogginedIn = useSelector(selectIsLoggedIn);
+  const dispatch = useDispatch();
+
+  const token = useSelector(selectToken);
+
+  useEffect(() => {
+    if (!token) return;
+
+    dispatch(getCurrentUserOperation(token))
+  }, []);
 
   return (
     <>
@@ -25,7 +35,6 @@ function App() {
             element={
               <PrivateRoute
                 component={ContactsPage}
-                isLogginedIn={isLogginedIn}
                 redirectTo="/login"
               />
             }
@@ -35,7 +44,6 @@ function App() {
             element={
               <RestrictedRoute
                 component={LoginPage}
-                isLogginedIn={isLogginedIn}
                 redirectTo="/"
               />
             }
@@ -45,7 +53,6 @@ function App() {
             element={
               <RestrictedRoute
                 component={RegistrationPage}
-                isLogginedIn={isLogginedIn}
                 redirectTo="/"
               />
             }

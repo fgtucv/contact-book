@@ -23,13 +23,27 @@ export async function loginService(userData) {
 
     const data = await response.json();
 
-    console.log(response)
-    console.log(data)
-
     if (response.ok) return (data);
     if (!response.ok) throw new Error("Failed to log in")
 };
 
-export async function logoutService() { };
+export async function logoutService(token) {
+    const response = await fetch(`${baseApi}users/logout`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+    });
 
-export async function getCurrentUserService(token) { };
+    if (!response.ok) throw new Error(`Failed to logout (${response.status})`);
+};
+
+export async function getCurrentUserService(token) {
+    const response = await fetch(`${baseApi}users/current`, {
+        method: "GET",
+        headers: { Authorization: `Bearer ${token}` }
+    });
+    
+    const data = await response.json();
+
+    if (response.ok) return data;
+    if (!response.ok) throw new Error("Failed get current data");
+};
