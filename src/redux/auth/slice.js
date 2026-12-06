@@ -12,7 +12,7 @@ const initialState = {
         name: null,
         email: null,
     },
-    status: 'idle', // 'idle' | 'loading' | 'succeeded' | 'failed'
+    status: 'idle', // 'idle' | 'loading' | 'loggingOut' | 'succeeded' | 'failed'
     error: null,
     token: null,
     isLoggedIn: false,
@@ -48,6 +48,9 @@ const authSlice = createSlice({
                 state.status = 'failed'
             })
 
+            .addCase(logoutOperation.pending, (state) => {
+                state.status = "loggingOut"
+            })
             .addCase(logoutOperation.fulfilled, (state) => {
                 state.token = null
                 state.isLoggedIn = false
@@ -61,15 +64,14 @@ const authSlice = createSlice({
                 state.error = acion.error.message
             })
 
-            .addCase(getCurrentUserOperation.fulfilled, (state, { payload }) => {
+            .addCase(getCurrentUserOperation.fulfilled, (state, { payload, meta }) => {
+                if (state.token !== meta.arg) return;
                 state.user = payload
                 state.isRefreshing = true
-                state.error = null
-                state.status = 'idle'
             })
             .addCase(getCurrentUserOperation.rejected, (state, action) => {
+                if (state.token !== action.meta.arg) return;
                 state.error = action.error.message
-                state.status = 'failed'
             })
     },
 });

@@ -1,11 +1,12 @@
 import { useSelector, useDispatch } from "react-redux";
 
 import { logoutOperation } from "../../../../redux/auth/operations.js";
-import { selectUser, selectToken } from "../../../../redux/auth/selectors.js";
+import { selectUser, selectToken, selectStatus } from "../../../../redux/auth/selectors.js";
 
 export const UserMenu = () => {
     const dispatch = useDispatch();
     const token = useSelector(selectToken);
+    const isLoggingOut = useSelector(selectStatus) === "loggingOut";
     const { name, email } = useSelector(selectUser);
 
     return (
@@ -14,9 +15,10 @@ export const UserMenu = () => {
             <button
                 className="button button-neutral py-1"
                 onClick={() => dispatch(logoutOperation(token))}
+                disabled={isLoggingOut}
                 type="button"
             >
-                Logout
+                {isLoggingOut ? "Logging out…" : "Logout"}
             </button>
         </div>
     );

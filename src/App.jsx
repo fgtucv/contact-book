@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -18,12 +18,14 @@ function App() {
   const dispatch = useDispatch();
 
   const token = useSelector(selectToken);
+  const initialToken = useRef(token);
 
   useEffect(() => {
-    if (!token) return;
+    const savedToken = initialToken.current;
+    initialToken.current = null;
 
-    dispatch(getCurrentUserOperation(token))
-  }, []);
+    if (savedToken) dispatch(getCurrentUserOperation(savedToken));
+  }, [dispatch]);
 
   return (
     <>

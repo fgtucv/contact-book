@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { toast } from "react-hot-toast";
 import { useSelector, useDispatch } from "react-redux";
 
-import { selectStatus, selectError } from "../../../../redux/auth/selectors.js";
+import { selectStatus } from "../../../../redux/auth/selectors.js";
 import { loginOpreration } from "../../../../redux/auth/operations.js";
 
 import { FormField } from "../../../../components/FormField/FormField.jsx";
@@ -10,26 +11,30 @@ export const LoginForm = () => {
     const dispatch = useDispatch();
 
     const status = useSelector(selectStatus);
-    const error = useSelector(selectError);
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
-    const sumbmitHandler = (event) => {
+    const handleSubmit = (event) => {
         event.preventDefault();
 
-        if (email.length === 0) return;
-        if (password.length === 0) return;
+        if (!email.trim() || !password) {
+            toast.error("Enter your email and password.");
+            return;
+        }
 
         dispatch(loginOpreration({ email, password }));
     };
 
     return (
-        <form className="auth-form" action="">
-            {status === "failed" && <span className="text-red-700" role="alert">{error}</span>}
+        <form className="auth-form" onSubmit={handleSubmit}>
             <FormField
                 placeholder="Email"
                 type="email"
+                onInvalid={(event) => {
+                    event.preventDefault();
+                    toast.error("Enter a valid email address.", { id: "invalid-email" });
+                }}
                 id="login-email"
                 value={email}
                 setValue={setEmail}
@@ -43,7 +48,7 @@ export const LoginForm = () => {
                 setValue={setPassword}
             />
 
-            <button className="button button-neutral" onClick={sumbmitHandler} type="submit">
+            <button className="button button-neutral" disabled={status === "loading"} type="submit">
                 { status === "loading" ? "Logging in…" : "Log in" }
             </button>
         </form>

@@ -7,18 +7,22 @@ import {
     getCurrentUserService,
 } from "../../services/userServices.js";
 
-export const registerOpreration = createAsyncThunk("auth/registerOpreration", (newUser) => {
-    return registerService(newUser)
-});
+export const registerOpreration = createAsyncThunk(
+    "auth/registerOpreration",
+    (newUser) => registerService(newUser)
+);
 
-export const loginOpreration = createAsyncThunk("auth/loginOpreration", (userData) => {
-    return loginService(userData)
-});
+export const loginOpreration = createAsyncThunk(
+    "auth/loginOpreration",
+    (userData) => loginService(userData)
+);
 
-export const logoutOperation = createAsyncThunk("auth/logoutOperation", (token) => {
-    return logoutService(token);
-});
+export const logoutOperation = createAsyncThunk(
+    "auth/logoutOperation",
+    (token) => logoutService(token)
+);
 
-export const getCurrentUserOperation = createAsyncThunk("auth/getCurrentUserOperation", (token) => {
-    return getCurrentUserService(token);
-})
+export const getCurrentUserOperation = createAsyncThunk(
+    "auth/getCurrentUserOperation",
+    (token) => getCurrentUserService(token)
+)

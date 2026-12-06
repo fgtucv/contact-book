@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { toast } from "react-hot-toast";
 import { useSelector, useDispatch } from "react-redux";
 
-import { selectStatus, selectError } from "../../../../redux/auth/selectors.js";
+import { selectStatus } from "../../../../redux/auth/selectors.js";
 import { registerOpreration } from "../../../../redux/auth/operations.js";
 
 import { FormField } from "../../../../components/FormField/FormField.jsx";
@@ -11,25 +12,24 @@ export const RegistrationForm = () => {
     const dispatch = useDispatch();
 
     const status = useSelector(selectStatus);
-    const error = useSelector(selectError);
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
-    const sumbmitHandler = (event) => {
+    const handleSubmit = (event) => {
         event.preventDefault();
 
-        if (name.length === 0) return;
-        if (email.length === 0) return;
-        if (password.length === 0) return;
+        if (!name.trim() || !email.trim() || !password) {
+            toast.error("Enter your name, email and password.");
+            return;
+        }
 
         dispatch(registerOpreration({ name, email, password }));
     };
 
     return (
-        <form className="auth-form" action="">
-            { status === "failed" && <span className="text-red-700" role="alert">{ error }</span> }
+        <form className="auth-form" onSubmit={handleSubmit}>
             <FormField
                 placeholder="Name"
                 type="text"
@@ -41,6 +41,10 @@ export const RegistrationForm = () => {
             <FormField
                 placeholder="Email"
                 type="email"
+                onInvalid={(event) => {
+                    event.preventDefault();
+                    toast.error("Enter a valid email address.", { id: "invalid-email" });
+                }}
                 id="register-email"
                 value={email}
                 setValue={setEmail}
@@ -56,8 +60,8 @@ export const RegistrationForm = () => {
 
             <button
                 className="button button-neutral"
-                type="button"
-                onClick={sumbmitHandler}
+                type="submit"
+                disabled={status === "loading"}
             >
                 { status === "loading" ? "Registering…" : "Register" }
             </button>
