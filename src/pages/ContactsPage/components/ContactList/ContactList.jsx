@@ -5,6 +5,7 @@ import { getContactsOperation } from "../../../../redux/contacts/operations.js";
 import {
     selectContactsIds,
     selectContactsStatus,
+    selectFilteredContactsIds,
 } from "../../../../redux/contacts/selectors.js";
 import { selectToken } from "../../../../redux/auth/selectors.js";
 
@@ -20,6 +21,7 @@ export function ContactList() {
     }, [dispatch, token]);
 
     const contactsIds = useSelector(selectContactsIds);
+    const filteredContactsIds = useSelector(selectFilteredContactsIds);
     const status = useSelector(selectContactsStatus);
 
     if (status === "loading" && contactsIds.length === 0) {
@@ -38,10 +40,14 @@ export function ContactList() {
         return <p role="status">No contacts yet.</p>;
     }
 
+    if (contactsIds.length > 0 && filteredContactsIds.length === 0) {
+        return <p role="status">No matching contacts.</p>;
+    }
+
     return (
         <ul className="space-y-3">
             {
-                contactsIds.map((contactId) => {
+                filteredContactsIds.map((contactId) => {
                     return <ContactListItem key={contactId} id={contactId} token={token} />
                 })
             }

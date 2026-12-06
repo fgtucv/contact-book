@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
 
 import { FormField } from "../../../../components/FormField/FormField.jsx";
+import { selectFilter } from "../../../../redux/filters/selectors.js";
+import { setFilter } from "../../../../redux/filters/slice.js";
 
 export function ContactSearch() {
-    const [query, setQuery] = useState("");
+    const dispatch = useDispatch();
+    const filter = useSelector(selectFilter);
 
     return (
         <div className="max-w-[33rem]">
@@ -12,8 +15,8 @@ export function ContactSearch() {
                 id="contact-search"
                 type="search"
                 placeholder="Search by name or phone number"
-                value={query}
-                setValue={setQuery}
+                value={filter}
+                setValue={(value) => dispatch(setFilter(value))}
             />
         </div>
     );
