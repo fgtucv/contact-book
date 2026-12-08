@@ -5,6 +5,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { selectContact } from "../../../../redux/contacts/selectors.js";
 import { deleteContactsOperation, patchContactOperation } from "../../../../redux/contacts/operations.js";
 
+import { Modal } from "../../../../components/Modal/Modal.jsx";
 import { EditingButtonsBlock } from "../EditingButtonsblock/EditingButtonsblock.jsx";
 
 export function ContactListItem({ id, token }) {
@@ -12,6 +13,7 @@ export function ContactListItem({ id, token }) {
 
     const contact = useSelector((state) => selectContact(state, id));
 
+    const [modalIsOpen, setModalIsOpen] = useState(false)
     const [isEditing, setIsEditing] = useState(false);
     const [newName, setNewName] = useState("");
     const [newNumber, setNewNumber] = useState("");
@@ -42,11 +44,14 @@ export function ContactListItem({ id, token }) {
             return;
         }
 
-        const result = await dispatch(patchContactOperation({ token, contactId: id, changedParm }));
-        if (patchContactOperation.fulfilled.match(result)) setIsEditing(false);
+        dispatch(patchContactOperation({ token, contactId: id, changedParm }));
+        setIsEditing(false);
     };
 
-    const handleDelete = (contactId) => dispatch(deleteContactsOperation({ token, contactId }));
+    const handleDelete = (contactId) => {
+        dispatch(deleteContactsOperation({ token, contactId }));
+        setModalIsOpen(false)
+    };
 
     return (
         <li className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-ink p-3">
@@ -95,7 +100,7 @@ export function ContactListItem({ id, token }) {
                         </button>
                         <button
                             className="button button-primary"
-                            onClick={() => handleDelete(id)}
+                            onClick={() => setModalIsOpen(true)}
                             disabled={isDeleting}
                             type="button"
                         >
@@ -104,6 +109,17 @@ export function ContactListItem({ id, token }) {
                     </>
                 )}
             </div>
+            <Modal isOpen={modalIsOpen}>
+                <h2 className="text-lg font-medium text-ink">Delete this contact permanently?</h2>
+                <div className="mt-5 flex flex-wrap justify-end gap-2">
+                    <button className="button button-neutral" onClick={() => setModalIsOpen(false)} type="button">
+                        Cancel
+                    </button>
+                    <button className="button button-primary" onClick={() => handleDelete(id)} type="button">
+                        Delete
+                    </button>
+                </div>
+            </Modal>
         </li >
     );
 }
